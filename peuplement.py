@@ -57,10 +57,14 @@ print("Enseignants :", list(EnseignantReferent.objects.all()))
 print("\n--- ETUDIANTS ---")
 etudiants_data = [
     (1001, "Koffi", "Ama", "F", date(2002, 5, 10), "ama.koffi@example.com"),
-    (1002, "Mensah", "Kossi", "M", date(2001, 8, 15), "kossi.mensah@example.com"),
-    (1003, "Assogba", "Afi", "F", date(2002, 3, 20), "afi.assogba@example.com"),
-    (1004, "Tchalla", "Kodjo", "M", date(2001, 11, 2), "kodjo.tchalla@example.com"),
-    (1005, "Akakpo", "Mawuli", "M", date(2002, 7, 12), "mawuli.akakpo@example.com"),
+    (1002, "Mensah", "Kossi", "M", date(2001, 8, 15), 
+     "kossi.mensah@example.com"),
+    (1003, "Assogba", "Afi", "F", date(2002, 3, 20),
+     "afi.assogba@example.com"),
+    (1004, "Tchalla", "Kodjo", "M", date(2001, 11, 2), 
+     "kodjo.tchalla@example.com"),
+    (1005, "Akakpo", "Mawuli", "M", date(2002, 7, 12),
+     "mawuli.akakpo@example.com"),
 ]
 etudiants = []
 for matricule, nom, prenom, sexe, naissance, email in etudiants_data:
@@ -84,9 +88,10 @@ print("Etudiants :", list(Etudiant.objects.all()))
 print("\n--- OFFRES ---")
 offre1, _ = Offre.objects.get_or_create(
     titre="Développeur Django", entreprise=entreprise1,
-    defaults={"description": "Développement d'une application web avec Django.",
-              "date_debut": date(2026, 6, 1), "date_fin": date(2026, 9, 30),
-              "nb_places": 2},
+    defaults={
+        "description": "Développement d'une application web avec Django.",
+        "date_debut": date(2026, 6, 1), "date_fin": date(2026, 9, 30),
+        "nb_places": 2},
 )
 offre2, _ = Offre.objects.get_or_create(
     titre="Développeur Python", entreprise=entreprise2,

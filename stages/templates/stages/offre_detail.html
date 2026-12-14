@@ -2,15 +2,50 @@
 {% block titre %} {{ offre.titre }} {% endblock %}
 {% block contenu %}
 <h2>{{ offre.titre}}</h2>
-<p> Publiée par
-    <a href="{% url 'stages:entreprise_detail' offre.entreprise.pk %}">{{ offre.entreprise.nom}}</a>
-</p>
-<p> Du {{ offre.date_debut}} au {{ offre.date_fin }} - {{ offre.nb_places}} place(s) {{ offre.entreprise.nom}}</p>
-<p> Compétences :  
-    {% for c in offre.competences.all %} {{ c.libelle }} {% if not forloop.last %} , {% endif %} {% endfor %}
-</p>
-<div>{{ offre.description|linebreaks }}</div>
+
+        <p> Publiée par
+            <a href="{% url 'stages:entreprise_detail' offre.entreprise.pk %}">{{ offre.entreprise.nom}}</a>
+        </p>
+
+
+        <p> Du {{ offre.date_debut}} au {{ offre.date_fin }} - {{ offre.nb_places}} place(s) {{ offre.entreprise.nom}}</p>
+
+
+        <p> Compétences :  
+            {% for c in offre.competences.all %} {{ c.libelle }} {% if not forloop.last %} , {% endif %} {% endfor %}
+        </p>
+
+
+        <div>{{ offre.description|linebreaks }}</div>
+        <p>Candidatures:</p>
+        <ul>
+            {% for candidature in offre.candidatures.all %}
+            <li>
+                    {% if candidature.statut == 'deposee'  %}
+                        <p> Candidature déposée par {{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }} le {{ candidature.date_depot }}</p>
+                        <form method="post" action="{% url 'stages:modifier_statut_candidature' candidature.id %}">
+                                {% csrf_token %}
+                                <button type="button" name="statut" value="retenue"> Retenue</button>
+                                <button type="button" name="statut" value="refusee"> Refusée</button>
+                        </form>
+                        {% elif candidature.statut == 'retenue' %}
+                        <p>Retenue ! Felicitation {{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }} </p>
+                        {% elif candidature.statut == 'refusee' %}
+                        <p>Refusée ! desolé {{ candidature.etudiant.nom }} {{ candidature.etudiant.prenom }} </p>
+                    {% endif %}
+            </li>
+            {% empty %}
+                <li >Pas de candidatures pour le moment </li>
+            {% endfor %}
+        </ul>   
+
+        <p>
+            {% if perms.stages.add_candidature %}
+                    <a href="{% url 'stages:candidater_offre' offre.pk %}"> Candidature</a>
+            {% endif %} 
+        </p>
+        <p>
+            <a href="{% url 'stages:offre_liste' %}"> Retour aux offres</a>
+        </p>
+
 {% endblock %}
-
-
-

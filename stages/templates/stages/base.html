@@ -10,15 +10,24 @@
 <body>
     <header>
         <h1>Suivi des stages</h1>
+
         <nav>
             <a href="{% url 'stages:offre_liste' %}">Offres</a>
             <a href="{% url 'stages:entreprise_liste' %}">Entreprises</a>
         </nav>
+
+        <nav>
+            {% if user.is_authenticated %}
+                <span>Bienvenue, {{ user.username }}!</span>
+                <a href="{% url 'logout' %}">Déconnexion</a>
+            {% else %}
+                <a href="{% url 'login' %}">Connexion</a>
+            {% endif %}
+        </nav>
+
     </header>
     <main>{% block contenu%}{% endblock %}</main>
     <footer>&copy; IFNTI TOGO - Sokodé</footer>
-    
-
 </body>
 </html>
 

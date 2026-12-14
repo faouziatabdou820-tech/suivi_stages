@@ -19,5 +19,8 @@ from django.urls import path, include
 
 # suivi_stages/urls.py
 urlpatterns = [
-path("admin/", admin.site.urls),
-path("", include("stages.urls")),]
+    path("admin/", admin.site.urls),
+    path("", include("stages.urls")),
+    #path("accounts/", include("django.contrib.auth.urls")),
+
+    ]

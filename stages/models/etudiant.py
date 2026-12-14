@@ -2,7 +2,7 @@ from django.db import models
 
 from .personne import Personne
 from .competence import Competence
-
+from django.contrib.auth.models import User
 class Etudiant(Personne):
     matricule = models.IntegerField()
     promotion = models.CharField()
@@ -10,6 +10,10 @@ class Etudiant(Personne):
     competences = models.ManyToManyField(
         Competence,
         related_name="etudiants"
+    )
+    
+    user = models.OneToOneField(
+        User,null= True, on_delete=models.CASCADE
     )
 
 
