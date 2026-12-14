@@ -1,10 +1,26 @@
-# 
 from datetime import date
+from django.contrib.auth import get_user_model
 
 from stages.models import (
     Candidature, Competence, EnseignantReferent, Entreprise,
     Etudiant, Offre, Stage, TuteurEntreprise,
 )
+
+User = get_user_model()
+
+def creer_user(username, email, first_name="", last_name=""):
+    user, created = User.objects.get_or_create(
+        username=username,
+        defaults={
+            "email": email,
+            "first_name": first_name,
+            "last_name": last_name,
+        },
+    )
+    if created:
+        user.set_password("pass1234")
+        user.save()
+    return user
 
 # ---------- Compétences ----------
 print("\n--- COMPETENCES ---")
@@ -27,15 +43,20 @@ print("Entreprises :", list(Entreprise.objects.all()))
 
 # ---------- Tuteurs ----------
 print("\n--- TUTEURS ---")
+user_tuteur1 = creer_user("tuteur1", "tuteur1@example.com", "Koffi", "Mensah")
 tuteur1, _ = TuteurEntreprise.objects.get_or_create(
     email="tuteur1@example.com",
     defaults={"nom": "Mensah", "prenom": "Koffi", "sexe": "M",
-              "date_naissance": date(1985, 4, 12), "entreprise": entreprise1},
+              "date_naissance": date(1985, 4, 12), "entreprise": entreprise1,
+              "user": user_tuteur1},
 )
+
+user_tuteur2 = creer_user("tuteur2", "tuteur2@example.com", "Afi", "Assogba")
 tuteur2, _ = TuteurEntreprise.objects.get_or_create(
     email="tuteur2@example.com",
     defaults={"nom": "Assogba", "prenom": "Afi", "sexe": "F",
-              "date_naissance": date(1988, 9, 20), "entreprise": entreprise2},
+              "date_naissance": date(1988, 9, 20), "entreprise": entreprise2,
+              "user": user_tuteur2},
 )
 print("Tuteurs :", list(TuteurEntreprise.objects.all()))
 
@@ -68,11 +89,12 @@ etudiants_data = [
 ]
 etudiants = []
 for matricule, nom, prenom, sexe, naissance, email in etudiants_data:
+    u = creer_user(f"etudiant_{matricule}", email, prenom, nom)
     e, _ = Etudiant.objects.get_or_create(
         matricule=matricule,
         defaults={"nom": nom, "prenom": prenom, "sexe": sexe,
                   "date_naissance": naissance, "email": email,
-                  "promotion": 2025},
+                  "promotion": 2025, "user": u},
     )
     etudiants.append(e)
 etudiant1, etudiant2, etudiant3, etudiant4, etudiant5 = etudiants

@@ -7,5 +7,8 @@ from .competence import Competence
 from .offre import Offre
 from .candidature import Candidature
 from .stage import Stage
+from .convention import Convention
 
-__all__ = ["Enseignant", "Entreprise", "Etudiant","Stage","Competence","Candidature","EnseignantReferent","TuteurEntreprise","Personne"]
+from .offre import Offre
+from .offre import Offre
+__all__ = ["Enseignant", "Entreprise", "Etudiant", "Stage", "Competence", "Candidature", "EnseignantReferent", "Offre" "TuteurEntreprise", "Personne", "Convention"]
